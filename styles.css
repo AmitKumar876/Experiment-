@@ -1,0 +1,203 @@
+:root {
+  color-scheme: light;
+  --ink: #232c27;
+  --muted: #8a938e;
+  --line: #e9ede9;
+  --canvas: #f7f8f6;
+  --green: #477a64;
+  --green-dark: #35644f;
+  --green-pale: #eaf2ed;
+  --white: #fff;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar { width: 248px; flex: 0 0 248px; display: flex; flex-direction: column; padding: 29px 18px 16px; background: #fff; border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--ink); text-decoration: none; font: 800 24px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -1.6px; }
+.brand-mark { width: 30px; height: 30px; border-radius: 10px 10px 10px 3px; display: grid; place-items: center; background: var(--green); color: #fff; font: 800 20px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -1px; }
+.brand-period, .title-period { color: #a4c2ae; }
+.workspace-label { margin: 52px 12px 13px; color: #a2aaa5; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
+.main-nav { display: grid; gap: 5px; }
+.nav-link { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0; border-radius: 8px; background: transparent; color: #777f7a; text-align: left; font-size: 13px; font-weight: 500; }
+.nav-link > span { width: 17px; color: #89938d; font-size: 16px; }
+.nav-link.active { color: var(--green-dark); background: #edf4ef; font-weight: 700; }
+.nav-link.active > span { color: var(--green); }
+.sidebar-bottom { margin-top: auto; }
+.help-card { margin: 0 3px 19px; padding: 15px 14px 14px; border: 1px solid #e8eee8; border-radius: 11px; background: linear-gradient(135deg,#f6f9f5,#f4f7f3); }
+.help-icon { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 8px; background: #e4eee6; color: var(--green); font-size: 14px; }
+.help-card strong { display: block; margin-top: 11px; font-size: 12px; }
+.help-card p { margin: 5px 0 0; color: #858e88; font-size: 10px; line-height: 1.6; }
+.profile { display: flex; align-items: center; gap: 10px; padding: 13px 7px 4px; border-top: 1px solid var(--line); }
+.avatar { flex: 0 0 auto; display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #eddbc9; color: #835e42; font-size: 13px; font-weight: 700; }
+.profile-copy { display: grid; gap: 3px; min-width: 0; }
+.profile-copy strong { font-size: 11px; }
+.profile-copy small { color: var(--muted); font-size: 10px; }
+.profile-menu { margin-left: auto; color: #9da49f; letter-spacing: 2px; }
+.main-content { width: min(100% - 248px, 1440px); margin: 0 auto; padding: 0 49px 30px; }
+.topbar { height: 70px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.breadcrumb { display: flex; align-items: center; gap: 10px; color: #929a95; font-size: 11px; }
+.breadcrumb strong { color: #505a54; font-weight: 600; }
+.crumb-slash { color: #c1c8c3; }
+.topbar-right { display: flex; align-items: center; gap: 17px; }
+.live-status { display: flex; align-items: center; gap: 6px; color: #818a84; font-size: 10px; }
+.live-status span { width: 6px; height: 6px; border-radius: 100%; background: #72aa83; }
+.icon-button { position: relative; border: 0; background: none; color: #717a74; font-size: 18px; }
+.icon-button i { position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border: 1px solid #fff; border-radius: 50%; background: #d88e70; }
+.avatar-small { width: 29px; height: 29px; font-size: 11px; }
+.welcome-row, .customer-welcome { display: flex; justify-content: space-between; align-items: center; margin: 42px 0 25px; }
+.eyebrow { margin: 0 0 10px; color: #929b95; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; }
+.sun-icon { margin-right: 5px; color: #c79664; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 8px; font: 700 clamp(23px, 2.4vw, 30px)/1.25 "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -1.1px; }
+.subtitle { margin-bottom: 0; color: #89928c; font-size: 12px; }
+.primary-button, .secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 39px; padding: 0 15px; border: 1px solid var(--green); border-radius: 7px; background: var(--green); color: #fff; font-size: 11px; font-weight: 600; transition: background .15s, transform .15s; }
+.primary-button:hover { background: var(--green-dark); }
+.primary-button:active, .secondary-button:active { transform: translateY(1px); }
+.welcome-row > .primary-button { min-width: 130px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+.stat-card, .panel, .discover-panel { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.stat-card { min-height: 125px; padding: 16px 17px 14px; }
+.stat-top { display: flex; align-items: center; justify-content: space-between; color: #727c75; font-size: 11px; font-weight: 500; }
+.stat-icon { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 8px; font-size: 13px; }
+.mint { background: #ecf4ee; color: #5b9270; }
+.lilac { background: #f1eff8; color: #887bb5; }
+.peach { background: #fbf1e9; color: #c38660; }
+.stat-value { margin-top: 7px; font: 700 25px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -1px; }
+.stat-foot { display: flex; gap: 6px; margin-top: 3px; color: #a0a7a2; font-size: 9px; }
+.trend { color: #5d9871; font-weight: 700; }
+.content-grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(260px,.85fr); gap: 16px; margin-top: 20px; }
+.panel { min-height: 270px; padding: 18px 18px 13px; }
+.panel-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 13px; }
+.panel-heading h2, .discover-panel h2 { margin: 0 0 5px; font: 700 14px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -.3px; }
+.panel-heading p, .discover-panel p { margin: 0; color: #959d97; font-size: 10px; }
+.text-button { padding: 5px 0; border: 0; background: none; color: var(--green); font-size: 10px; font-weight: 600; }
+.mini-badge { padding: 4px 6px; border-radius: 4px; background: #edf5ef; color: #639275; font-size: 8px; font-weight: 700; letter-spacing: .5px; }
+.program-list, .member-list { display: grid; }
+.program-row { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-top: 1px solid #f0f2ef; }
+.program-logo { display: grid; flex: 0 0 37px; width: 37px; height: 37px; place-items: center; border-radius: 10px; color: white; font: 700 15px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.program-copy { min-width: 0; }
+.program-copy strong, .member-copy strong { display: block; overflow: hidden; color: #454f49; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.program-copy small, .member-copy small { display: block; margin-top: 4px; color: #9ca39e; font-size: 9px; }
+.program-members { margin-left: auto; color: #727b75; font-size: 9px; white-space: nowrap; }
+.stamp-button { width: 24px; height: 24px; padding: 0; border: 1px solid #dfe9e1; border-radius: 6px; background: #f4f8f5; color: var(--green); font-size: 15px; }
+.stamp-button:hover { background: #e8f1eb; }
+.member-row { display: flex; align-items: center; gap: 9px; padding: 10px 0; border-top: 1px solid #f0f2ef; }
+.member-avatar { display: grid; flex: 0 0 32px; width: 32px; height: 32px; place-items: center; border-radius: 50%; color: #656f69; font-size: 10px; font-weight: 700; }
+.member-copy { min-width: 0; }
+.member-copy strong { max-width: 130px; }
+.member-detail { margin-left: auto; color: #89928c; font-size: 9px; text-align: right; white-space: nowrap; }
+.footnote { margin-top: 20px; color: #9aa29c; font-size: 9px; text-align: center; }
+.footnote span { margin-right: 5px; color: #c99d69; }
+.empty-state { padding: 28px 15px; color: #89928c; text-align: center; }
+.empty-state[hidden] { display: none; }
+.empty-state strong { display: block; color: #48534c; font-size: 11px; }
+.empty-state p { max-width: 230px; margin: 7px auto 13px; font-size: 10px; line-height: 1.5; }
+.empty-symbol { display: block; margin-bottom: 8px; color: #86a990; font-size: 20px; }
+.empty-state.compact { padding: 30px 12px; }
+.secondary-button { min-height: 32px; border-color: #dce8df; background: white; color: var(--green); font-size: 10px; }
+.secondary-button:hover { background: #f5f9f6; }
+
+.customer-welcome { margin-bottom: 30px; }
+.customer-avatar { display: grid; width: 42px; height: 42px; place-items: center; border: 4px solid white; border-radius: 50%; background: #e8d8c6; color: #75553d; font-weight: 700; box-shadow: 0 2px 6px #20352a12; }
+.wallet-intro { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.wallet-intro > div { display: flex; align-items: center; gap: 10px; }
+.wallet-symbol { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 9px; background: #eaf2ed; color: var(--green); font-size: 16px; }
+.wallet-intro strong, .wallet-intro small { display: block; }
+.wallet-intro strong { font: 700 13px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.wallet-intro small { margin-top: 3px; color: #929b95; font-size: 10px; }
+.card-count { color: #909992; font-size: 10px; }
+.wallet-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.wallet-card { overflow: hidden; position: relative; min-height: 205px; padding: 18px; border-radius: 12px; color: #fff; box-shadow: 0 5px 12px #20352a12; }
+.wallet-card::after { position: absolute; right: -25px; bottom: -57px; width: 165px; height: 165px; border: 1px solid #ffffff24; border-radius: 50%; box-shadow: 0 0 0 17px #ffffff0b, 0 0 0 36px #ffffff0b; content: ""; }
+.wallet-card-top { display: flex; align-items: center; gap: 8px; }
+.wallet-card-logo { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #ffffff42; border-radius: 8px; background: #ffffff19; font: 700 12px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.wallet-card-top strong { font-size: 10px; }
+.wallet-card-type { margin: 22px 0 3px; color: #ffffffba; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.wallet-card h3 { margin: 0; font: 700 19px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.stamp-track { position: relative; z-index: 1; display: flex; gap: 5px; margin-top: 16px; }
+.stamp-dot { display: grid; width: 18px; height: 18px; place-items: center; border: 1px solid #ffffff90; border-radius: 50%; color: #fff; font-size: 9px; }
+.stamp-dot.filled { border-color: #fff; background: #ffffffeb; color: var(--green-dark); }
+.wallet-reward { position: relative; z-index: 1; margin: 8px 0 0; color: #ffffffd1; font-size: 9px; }
+.wallet-card-bottom { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin-top: 17px; padding-top: 11px; border-top: 1px solid #ffffff35; }
+.wallet-card-bottom span { font-size: 8px; }
+.wallet-actions { display: flex; align-items: center; gap: 5px; }
+.wallet-save { display: inline-flex; align-items: center; gap: 4px; min-height: 23px; padding: 0 7px; border: 1px solid #ffffff70; border-radius: 5px; background: #ffffff18; color: #fff; font-size: 8px; font-weight: 600; }
+.wallet-save:hover { background: #ffffff30; }
+.wallet-empty { grid-column: 1 / -1; padding: 27px 15px; border: 1px dashed #dfe5df; border-radius: 10px; color: #89928c; text-align: center; }
+.wallet-empty strong { display: block; color: #48534c; font-size: 12px; }
+.wallet-empty p { margin: 6px 0 0; font-size: 10px; }
+.discover-panel { margin-top: 18px; padding: 17px 18px 12px; }
+.discover-panel h2 { font-size: 13px; }
+.discover-controls { display: flex; gap: 9px; margin-top: 14px; }
+.discover-controls select, .program-dialog input:not([type=color]) { height: 39px; padding: 0 11px; border: 1px solid #e1e7e2; border-radius: 7px; background: #fff; color: #4a544e; font-size: 11px; }
+.discover-controls select { flex: 1; min-width: 0; }
+.discover-controls .primary-button { white-space: nowrap; }
+.feedback { min-height: 12px; margin: 8px 0 0; color: var(--green); font-size: 10px; }
+.feedback.error { color: #b15f52; }
+.program-dialog { width: min(100% - 32px, 430px); padding: 24px; border: 1px solid #e6ebe7; border-radius: 13px; color: var(--ink); box-shadow: 0 20px 70px #15251c30; }
+.program-dialog::backdrop { background: #202b2480; backdrop-filter: blur(2px); }
+.program-dialog form { display: grid; gap: 9px; }
+.dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 7px; }
+.dialog-heading .eyebrow { margin-bottom: 6px; font-size: 8px; }
+.dialog-heading h2 { margin: 0; font: 700 19px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.close-button { width: 28px; height: 28px; border: 0; border-radius: 7px; background: #f2f5f2; color: #68726b; font-size: 20px; }
+.program-dialog label { margin-top: 4px; color: #56615a; font-size: 10px; font-weight: 600; }
+.program-dialog input:not([type=color]) { width: 100%; }
+.color-row { display: flex; align-items: center; gap: 9px; color: #909992; font-size: 10px; }
+.color-row input { width: 31px; height: 26px; padding: 2px; border: 1px solid #e2e8e3; border-radius: 5px; background: white; cursor: pointer; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.dialog-actions .secondary-button, .dialog-actions .primary-button { min-height: 37px; padding: 0 13px; }
+.toast { position: fixed; right: 24px; bottom: 23px; z-index: 5; max-width: min(360px, calc(100% - 48px)); padding: 12px 15px; border: 1px solid #dfe8e0; border-radius: 8px; background: #fff; color: #46534b; box-shadow: 0 7px 25px #20352a16; font-size: 11px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+.toast.visible { opacity: 1; transform: translateY(0); }
+.sr-only { position: absolute; overflow: hidden; width: 1px; height: 1px; clip: rect(0,0,0,0); white-space: nowrap; }
+
+@media (min-width: 1500px) { .main-content { padding-right: 70px; padding-left: 70px; } }
+@media (max-width: 1000px) {
+  .main-content { width: calc(100% - 215px); padding-right: 28px; padding-left: 28px; }
+  .sidebar { width: 215px; flex-basis: 215px; }
+  .content-grid { grid-template-columns: 1fr; }
+  .panel { min-height: auto; }
+  .member-list { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 18px; }
+}
+@media (max-width: 650px) {
+  .app-shell { display: block; padding-bottom: 58px; }
+  .sidebar { position: fixed; z-index: 4; right: 0; bottom: 0; left: 0; width: 100%; height: 57px; flex-direction: row; padding: 5px 9px; border-top: 1px solid var(--line); border-right: 0; }
+  .brand, .workspace-label, .sidebar-bottom { display: none; }
+  .main-nav { width: 100%; grid-template-columns: repeat(2,1fr); gap: 7px; }
+  .nav-link { justify-content: center; padding: 8px; font-size: 10px; }
+  .main-content { width: 100%; padding: 0 17px 25px; }
+  .topbar { height: 56px; }
+  .live-status { font-size: 0; }
+  .topbar-right { gap: 11px; }
+  .welcome-row, .customer-welcome { align-items: flex-start; gap: 10px; margin: 30px 0 20px; }
+  .welcome-row > .primary-button { min-width: 0; padding: 0 10px; font-size: 10px; }
+  h1 { font-size: 22px; }
+  .subtitle { font-size: 11px; }
+  .stats-grid { gap: 8px; }
+  .stat-card { min-height: 106px; padding: 11px 10px; }
+  .stat-top { align-items: flex-start; gap: 3px; font-size: 9px; }
+  .stat-icon { width: 21px; height: 21px; flex: 0 0 21px; font-size: 11px; }
+  .stat-value { margin-top: 8px; font-size: 22px; }
+  .stat-foot { display: block; margin-top: 2px; font-size: 8px; }
+  .stat-foot > span:last-child { display: block; margin-top: 2px; }
+  .content-grid { gap: 12px; margin-top: 12px; }
+  .panel { padding: 15px 13px 10px; }
+  .member-list { grid-template-columns: 1fr; }
+  .program-row { gap: 8px; }
+  .program-logo { flex-basis: 32px; width: 32px; height: 32px; }
+  .program-copy strong { max-width: 130px; }
+  .program-members { font-size: 8px; }
+  .wallet-grid { grid-template-columns: 1fr; }
+  .wallet-card { min-height: 195px; }
+  .discover-controls { flex-direction: column; }
+  .discover-controls select, .discover-controls .primary-button { width: 100%; }
+  .footnote { padding-bottom: 4px; line-height: 1.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
